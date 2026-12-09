@@ -1,6 +1,13 @@
-# Aura Life Flow
+# Daily Task Tracker
 
-A static wellness and daily planning app. All frontend code lives in `frontend/`.
+A daily task management and planning app with task editing, mood check-ins, wellness tracking, motivation, and progress statistics. All frontend code lives in `frontend/`, with an optional Spring Boot backend for local persistence.
+
+## Get the project
+
+```powershell
+git clone https://github.com/priyadharshiniNatchimuthu/daily-task-tracker.git
+cd daily-task-tracker
+```
 
 ## Run locally
 
@@ -24,7 +31,7 @@ Open http://localhost:8000. The root entry opens the welcome screen. No installa
 
 Serve the contents of `frontend/` with any static web server, or serve the repository root. Keep the same origin to retain existing browser data. Old `screen-name/code.html` URLs have been replaced with `screen-name.html` inside `frontend/`.
 
-Data is stored in this browser's localStorage under `aura_life_flow_v2`. The app starts with sample data; settings can reset it. There is no backend or account sync. The Aura Guide uses local scripted responses. Reminder toggles control in-app notifications; they do not schedule operating-system notifications.
+When served as a static app, data is stored in this browser's localStorage under `aura_life_flow_v2`. The app starts with sample data; settings can reset it. Static hosting does not provide account sync. The Aura Guide uses local scripted responses. Reminder toggles control in-app notifications; they do not schedule operating-system notifications.
 
 Tailwind, fonts and remote images currently require an internet connection. The project has no compiled production build; Tailwind is loaded from its existing CDN.
 
