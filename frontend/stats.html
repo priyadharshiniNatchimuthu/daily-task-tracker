@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Aura - Stats &amp; Insights</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet" />
+  <script src="assets/theme.js"></script>
+  <link rel="stylesheet" href="assets/settings-stats.css" />
+<link rel="stylesheet" href="assets/accessibility.css" />
+</head>
+<body class="bg-background text-on-background min-h-screen relative overflow-x-hidden">
+  <!-- TopAppBar -->
+  <header class="sticky top-0 w-full z-50 flex justify-between items-center px-container-padding-mobile py-4 bg-surface/15 backdrop-blur-[20px] border-b border-white/20 shadow-sm shadow-primary/10">
+    <div class="flex items-center gap-3">
+      <a href="settings.html" class="w-10 h-10 rounded-full overflow-hidden border border-primary/30 block shrink-0" title="Profile &amp; Settings">
+        <img data-aura-avatar="true" class="w-full h-full object-cover" alt="Profile avatar" src="" />
+      </a>
+      <h1 class="text-headline-lg-mobile font-headline-lg-mobile text-primary">Insights</h1>
+    </div>
+    <button type="button" data-aura-notifications="true" aria-label="Notifications" class="w-10 h-10 flex items-center justify-center rounded-full glass-card hover:opacity-80 transition-opacity active:scale-95 duration-200 cursor-pointer">
+      <span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+    </button>
+  </header>
+
+  <main class="relative z-10 px-container-padding-mobile pt-6 pb-32 flex flex-col gap-6 max-w-2xl mx-auto">
+    <!-- Summary Banner -->
+    <section class="glass-card rounded-lg p-6 flex items-center justify-between gap-4">
+      <div>
+        <span class="text-label-sm font-label-sm uppercase tracking-wider text-primary">Weekly Vitality</span>
+        <h2 class="text-headline-md font-headline-md text-on-surface mt-1" id="stats-progress-title">75% Daily Goal</h2>
+        <p class="text-label-md text-on-surface-variant mt-1" id="stats-tasks-summary">0 of 0 tasks done today</p>
+      </div>
+      <div class="text-right">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-tertiary/15 border border-tertiary/30 text-tertiary">
+          <span class="material-symbols-outlined text-[18px]" style="font-variation-settings:'FILL' 1;">local_fire_department</span>
+          <span class="font-label-md font-bold" id="stats-streak">12d Streak</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hydration & Sleep Weekly Bars -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div class="glass-card rounded-lg p-5">
+        <div class="flex items-center justify-between mb-4">
+          <div class="flex items-center gap-2 text-blue-400">
+            <span class="material-symbols-outlined">water_drop</span>
+            <h3 class="text-body-lg font-semibold text-on-surface">Hydration (7d)</h3>
+          </div>
+          <span class="text-label-sm text-on-surface-variant" id="stats-water-avg">Avg 1.8L</span>
+        </div>
+        <div class="flex items-end justify-between gap-2 h-28 pt-2" id="stats-water-bars"></div>
+      </div>
+
+      <div class="glass-card rounded-lg p-5">
+        <div class="flex items-center justify-between mb-4">
+          <div class="flex items-center gap-2 text-indigo-400">
+            <span class="material-symbols-outlined">dark_mode</span>
+            <h3 class="text-body-lg font-semibold text-on-surface">Sleep (7d)</h3>
+          </div>
+          <span class="text-label-sm text-on-surface-variant" id="stats-sleep-avg">Avg 7.6h</span>
+        </div>
+        <div class="flex items-end justify-between gap-2 h-28 pt-2" id="stats-sleep-bars"></div>
+      </div>
+    </section>
+
+    <!-- Mood Check-in Callout -->
+    <section class="glass-card rounded-lg p-6">
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-5">
+        <div>
+          <h3 class="text-headline-md font-headline-md text-on-surface">Mood Journal</h3>
+          <p class="text-label-md text-on-surface-variant">Track emotional patterns &amp; daily uplifts</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <a href="mood_motivation.html" class="px-4 py-2 rounded-full bg-white/10 border border-white/20 text-label-sm font-semibold text-on-surface hover:bg-white/20 transition">Daily Uplift</a>
+          <a href="mood_check.html" class="px-4 py-2 rounded-full bg-primary text-on-primary text-label-sm font-semibold hover:brightness-110 transition">Check In</a>
+        </div>
+      </div>
+      <div class="space-y-3" id="stats-mood-history"></div>
+    </section>
+  </main>
+
+  <!-- BottomNavBar -->
+  <nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-2 bg-surface/20 backdrop-blur-[40px] border-t border-white/30 shadow-[0_-4px_20px_rgba(168,85,247,0.15)]">
+    <a class="flex flex-col items-center justify-center text-on-surface-variant/70 p-2 hover:bg-white/10 transition-all rounded-xl" href="dashboard.html">
+      <span class="material-symbols-outlined">dashboard</span>
+      <span class="text-label-sm font-label-sm mt-1">Dashboard</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-on-surface-variant/70 p-2 hover:bg-white/10 transition-all rounded-xl" href="schedule_planner.html">
+      <span class="material-symbols-outlined">calendar_month</span>
+      <span class="text-label-sm font-label-sm mt-1">Schedule</span>
+    </a>
+    <a class="flex flex-col items-center justify-center bg-primary-container/30 text-on-primary-container rounded-xl p-2 backdrop-blur-md transition-all scale-[0.98]" href="stats.html">
+      <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">insights</span>
+      <span class="text-label-sm font-label-sm mt-1">Stats</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-on-surface-variant/70 p-2 hover:bg-white/10 transition-all rounded-xl" href="settings.html">
+      <span class="material-symbols-outlined">settings</span>
+      <span class="text-label-sm font-label-sm mt-1">Settings</span>
+    </a>
+  </nav>
+
+  <script src="assets/aura-store.js"></script>
+  <script src="assets/aura-ui.js"></script>
+  <script src="assets/stats.js"></script>
+</body>
+</html>

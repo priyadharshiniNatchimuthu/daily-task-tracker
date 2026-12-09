@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Aura - Dashboard</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    
+    <script src="assets/theme.js"></script>
+    <link rel="stylesheet" href="assets/dashboard.css" />
+    
+<link rel="stylesheet" href="assets/accessibility.css" />
+</head>
+
+<body class="bg-background text-on-background min-h-screen relative overflow-x-hidden">
+    <!-- Background Shader Layer -->
+    <div class="fixed inset-0 z-0 pointer-events-none">
+
+        <div class="absolute inset-0 bg-surface-dim/80 backdrop-blur-[2px]"></div>
+    </div>
+    <!-- TopAppBar -->
+    <header
+        class="sticky top-0 w-full z-50 flex justify-between items-center px-container-padding-mobile py-4 bg-surface/15 dark:bg-surface/15 backdrop-blur-[20px] border-b border-white/20 shadow-sm shadow-primary/10">
+        <div class="flex items-center gap-3">
+            <a class="w-10 h-10 rounded-full overflow-hidden border border-white/30 inner-glow block shrink-0"
+                href="settings.html" title="Profile &amp; Settings">
+                <img class="w-full h-full object-cover" data-alt="Portrait of Priya" data-aura-avatar="true"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMxLe8P0FsNZ3nTVlI718VXGSVWKcUFNteAqBjmO3_gEYKLzJYx-brgkZddfooCfofC9w0gBLF13CBJqde2qluC0YP2jPBvNi3Kd7-f6oah8iKl3xmzN6Q5eg_apVdvqL_u3wEoi9m77x82C9cTC-eGUfuUwdR-R8k0sKxwXhNe6LfeUJuq84hk6BtLqPBh1b8FzdFFkpzXXGFbqtUZ-pOXjJ6hyIESUg0XXaIsioW20ee3bz755v_" />
+            </a>
+            <h1 class="text-headline-lg-mobile font-headline-lg-mobile text-primary dark:text-primary">Dashboard</h1>
+        </div>
+        <button aria-label="Notifications"
+            class="w-10 h-10 flex items-center justify-center rounded-full glass-card hover:opacity-80 transition-opacity active:scale-95 duration-200 cursor-pointer"
+            data-aura-notifications="true" type="button">
+            <span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+        </button>
+    </header>
+    <main class="relative z-10 px-container-padding-mobile pt-6 pb-32 flex flex-col gap-8 max-w-2xl mx-auto">
+        <!-- Today's Progress -->
+        <section class="glass-card rounded-lg p-6 shimmer">
+            <div class="flex items-center justify-between mb-6">
+                <div>
+                    <h2 class="text-headline-md font-headline-md text-on-surface">Today's Progress</h2>
+                    <p class="text-label-md font-label-md text-on-surface-variant" id="dash-greeting-sub">You're doing
+                        great, Priya!</p>
+                </div>
+                <div class="flex flex-col items-end">
+                    <span class="text-label-sm font-label-sm uppercase tracking-wider text-primary">Streak</span>
+                    <div class="flex items-center gap-1">
+                        <span class="material-symbols-outlined text-tertiary text-[20px]"
+                            style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+                        <span class="text-headline-md font-headline-md" id="dash-streak">12 Days</span>
+                    </div>
+                </div>
+            </div>
+            <div class="flex items-center justify-center py-4">
+                <div class="relative w-48 h-48">
+                    <svg class="w-full h-full transform -rotate-90">
+                        <circle class="text-primary/10" cx="96" cy="96" fill="transparent" r="88" stroke="currentColor"
+                            stroke-width="12"></circle>
+                        <circle class="text-primary transition-all duration-1000 ease-out" cx="96" cy="96"
+                            fill="transparent" id="dash-progress-circle" r="88" stroke="currentColor"
+                            stroke-dasharray="552.92" stroke-dashoffset="138.23" stroke-linecap="round"
+                            stroke-width="12"></circle>
+                    </svg>
+                    <div class="absolute inset-0 flex flex-col items-center justify-center">
+                        <span class="text-display font-display text-white" id="dash-progress-pct">75%</span>
+                        <span class="text-label-md font-label-md text-on-surface-variant">Daily Goal</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Quick Stats Grid -->
+        <section class="grid grid-cols-2 gap-4">
+            <!-- Water -->
+            <button
+                class="glass-card rounded-lg p-4 flex flex-col gap-3 text-left transition-transform hover:border-blue-400/40 active:scale-95 duration-200 cursor-pointer"
+                id="card-hydration" type="button">
+                <div class="flex items-center justify-between w-full">
+                    <div class="p-2 rounded-full bg-blue-500/20 text-blue-400">
+                        <span class="material-symbols-outlined">water_drop</span>
+                    </div>
+                    <span class="text-label-sm font-label-sm text-on-surface-variant" id="dash-water-target">Target:
+                        2L</span>
+                </div>
+                <div>
+                    <span class="text-headline-md font-headline-md block" id="dash-water-val">1.5L</span>
+                    <span class="text-label-md font-label-md text-on-surface-variant">Hydration • Tap +</span>
+                </div>
+            </button>
+            <!-- Sleep -->
+            <button
+                class="glass-card rounded-lg p-4 flex flex-col gap-3 text-left transition-transform hover:border-indigo-400/40 active:scale-95 duration-200 cursor-pointer"
+                id="card-sleep" type="button">
+                <div class="flex items-center justify-between w-full">
+                    <div class="p-2 rounded-full bg-indigo-500/20 text-indigo-400">
+                        <span class="material-symbols-outlined">dark_mode</span>
+                    </div>
+                    <span class="text-label-sm font-label-sm text-on-surface-variant" id="dash-sleep-target">Target:
+                        8h</span>
+                </div>
+                <div>
+                    <span class="text-headline-md font-headline-md block" id="dash-sleep-val">7h 20m</span>
+                    <span class="text-label-md font-label-md text-on-surface-variant">Sleep • Tap to log</span>
+                </div>
+            </button>
+            <!-- Mood -->
+            <a class="glass-card rounded-lg p-4 flex flex-col gap-3 transition-transform hover:border-tertiary/40 active:scale-95 duration-200"
+                href="mood_check.html" id="card-mood">
+                <div class="flex items-center justify-between">
+                    <div class="p-2 rounded-full bg-tertiary/20 text-tertiary">
+                        <span class="material-symbols-outlined">sentiment_satisfied</span>
+                    </div>
+                    <span class="text-label-sm font-label-sm text-on-surface-variant" id="dash-mood-emoji">😊</span>
+                </div>
+                <div>
+                    <span class="text-headline-md font-headline-md block" id="dash-mood-val">Vibrant</span>
+                    <span class="text-label-md font-label-md text-on-surface-variant">Mood • Check in</span>
+                </div>
+            </a>
+            <!-- Reminders -->
+            <a class="glass-card rounded-lg p-4 flex flex-col gap-3 transition-transform hover:border-primary/40 active:scale-95 duration-200"
+                href="schedule_planner.html" id="card-pending">
+                <div class="flex items-center justify-between">
+                    <div class="p-2 rounded-full bg-primary/20 text-primary">
+                        <span class="material-symbols-outlined">notifications_active</span>
+                    </div>
+                    <span class="text-label-sm font-label-sm text-on-surface-variant" id="dash-next-time">Next:
+                        2PM</span>
+                </div>
+                <div>
+                    <span class="text-headline-md font-headline-md block" id="dash-pending-count">03</span>
+                    <span class="text-label-md font-label-md text-on-surface-variant">Pending • View all</span>
+                </div>
+            </a>
+        </section>
+        <!-- Activity Timeline -->
+        <section class="glass-card rounded-lg p-6">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-headline-md font-headline-md text-on-surface">Schedule</h2>
+                <div class="flex items-center gap-2">
+                    <a class="px-3 py-1 rounded-full bg-primary/15 border border-primary/30 text-label-sm font-label-sm text-primary hover:bg-primary/25 transition-colors"
+                        href="schedule_new_task.html">+ Add</a>
+                    <a class="px-3 py-1 rounded-full bg-white/5 border border-white/15 text-label-sm font-label-sm text-on-surface-variant hover:text-on-surface transition-colors"
+                        href="schedule_planner.html">Planner →</a>
+                </div>
+            </div>
+            <div class="space-y-6 relative" id="dash-schedule-list">
+                <!-- Populated dynamically from AuraStore -->
+            </div>
+        </section>
+        <!-- Motivational Quote -->
+        <section class="glass-card rounded-lg p-6 relative overflow-hidden">
+            <div class="absolute top-0 right-0 p-2 opacity-10">
+                <span class="material-symbols-outlined text-[64px]">format_quote</span>
+            </div>
+            <p class="text-body-lg italic font-medium text-white mb-2 leading-relaxed" id="dash-quote-text">
+                "The energy of the mind is the essence of life."
+            </p>
+            <div class="flex items-center justify-between">
+                <cite class="text-label-md font-label-md text-primary not-italic" id="dash-quote-author">—
+                    Aristotle</cite>
+                <a class="text-label-sm font-label-sm text-on-surface-variant hover:text-primary transition-colors"
+                    href="mood_motivation.html">Daily Uplift →</a>
+            </div>
+        </section>
+    </main>
+    <!-- AI Assistant FAB -->
+    <button aria-label="Open Aura AI Assistant"
+        class="fixed bottom-24 right-6 w-16 h-16 rounded-full bg-gradient-to-br from-primary-container to-tertiary-container shadow-lg shadow-primary/40 flex items-center justify-center z-50 floating-fab hover:scale-110 active:scale-90 transition-transform cursor-pointer"
+        id="dash-ai-fab" type="button">
+        <span class="material-symbols-outlined text-white text-[32px]"
+            style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+    </button>
+    <!-- BottomNavBar -->
+    <nav
+        class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-2 bg-surface/20 dark:bg-surface/20 backdrop-blur-[40px] border-t border-white/30 shadow-[0_-4px_20px_rgba(168,85,247,0.15)]">
+        <!-- Dashboard (Active) -->
+        <a class="flex flex-col items-center justify-center bg-primary-container/30 text-on-primary-container rounded-xl p-2 backdrop-blur-md transition-all scale-[0.98]"
+            href="dashboard.html">
+            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+            <span class="text-label-sm font-label-sm mt-1">Dashboard</span>
+        </a>
+        <!-- Schedule -->
+        <a class="flex flex-col items-center justify-center text-on-surface-variant/70 p-2 hover:bg-white/10 transition-all rounded-xl"
+            href="schedule_planner.html">
+            <span class="material-symbols-outlined">calendar_month</span>
+            <span class="text-label-sm font-label-sm mt-1">Schedule</span>
+        </a>
+        <!-- Stats -->
+        <a class="flex flex-col items-center justify-center text-on-surface-variant/70 p-2 hover:bg-white/10 transition-all rounded-xl"
+            href="stats.html">
+            <span class="material-symbols-outlined">insights</span>
+            <span class="text-label-sm font-label-sm mt-1">Stats</span>
+        </a>
+        <!-- Settings -->
+        <a class="flex flex-col items-center justify-center text-on-surface-variant/70 p-2 hover:bg-white/10 transition-all rounded-xl"
+            href="settings.html">
+            <span class="material-symbols-outlined">settings</span>
+            <span class="text-label-sm font-label-sm mt-1">Settings</span>
+        </a>
+    </nav>
+    <script src="assets/aura-store.js"></script>
+    <script src="assets/aura-ui.js"></script>
+    <script src="assets/dashboard.js"></script>
+</body>
+
+</html>

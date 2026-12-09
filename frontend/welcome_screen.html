@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Aura - Welcome</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+
+<!-- Tailwind Config Verbatim -->
+<script src="assets/theme.js"></script>
+<link rel="stylesheet" href="assets/welcome.css" />
+
+<link rel="stylesheet" href="assets/accessibility.css" />
+</head>
+<body class="flex flex-col h-screen w-full relative">
+<!-- Full Screen Animated Shader Background -->
+
+<!-- Content Layer -->
+<main class="relative z-10 flex flex-col items-center justify-between h-full w-full px-container-padding-mobile pt-16 pb-12 overflow-hidden">
+<!-- Header Section -->
+<header class="w-full text-center fade-in" style="animation-delay: 0.2s;">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-2" id="welcome-greeting">
+                Good Morning, Priya ☀️
+            </h1>
+<p class="font-label-md text-label-md text-on-surface-variant/80 tracking-wide" id="current-datetime">
+<!-- Date/Time will be populated by JS -->
+                Loading...
+            </p>
+</header>
+<!-- Central Quote Card -->
+<div class="w-full max-w-sm fade-in" style="animation-delay: 0.6s;">
+<div class="glass-card shimmer rounded-xl p-8 flex flex-col items-center text-center cursor-pointer transition-transform duration-200 active:scale-[0.98]" id="welcome-quote-card" title="Tap for another quote">
+<span class="material-symbols-outlined text-primary mb-6 text-4xl opacity-80" data-icon="format_quote">format_quote</span>
+<blockquote class="font-headline-md text-headline-md leading-relaxed text-on-surface mb-6 transition-opacity duration-200" id="welcome-quote">
+                    "The secret of your future is hidden in your daily routine."
+                </blockquote>
+<div class="w-12 h-1 bg-primary/30 rounded-full mb-3"></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant/60">Tap card to refresh</span>
+</div>
+</div>
+<!-- Footer / CTA Section -->
+<footer class="w-full flex flex-col items-center gap-5 fade-in" style="animation-delay: 1s;">
+<button class="pulse-animation glass-button w-full max-w-xs py-5 rounded-full flex items-center justify-center gap-3 active:scale-95 transition-all cursor-pointer" id="start-day-btn" type="button">
+<span class="font-label-md text-label-md text-on-surface font-bold uppercase tracking-widest">Start My Day</span>
+<span class="material-symbols-outlined text-primary" data-icon="arrow_forward">arrow_forward</span>
+</button>
+<a class="font-label-md text-label-md text-on-surface-variant/80 hover:text-primary transition-colors" href="dashboard.html">
+            Skip to Dashboard →
+        </a>
+<!-- Decorative Visual Elements -->
+<div class="flex items-center gap-4 opacity-40">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<div class="w-2 h-2 rounded-full bg-primary/60"></div>
+<div class="w-2 h-2 rounded-full bg-primary/30"></div>
+</div>
+</footer>
+</main>
+<!-- Shared State & UI -->
+<script src="assets/aura-store.js"></script>
+<script src="assets/aura-ui.js"></script>
+<!-- Script for Dynamic Date/Time and Micro-interactions -->
+<script src="assets/welcome_screen.js"></script>
+</body></html>

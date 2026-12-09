@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Schedule New Task</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="assets/theme.js"></script>
+<link rel="stylesheet" href="assets/task-editor.css" />
+
+  <link rel="stylesheet" href="assets/accessibility.css" />
+</head>
+<body class="bg-surface-dim text-on-surface font-body-md text-body-md min-h-screen antialiased selection:bg-primary/30 selection:text-primary-fixed relative overflow-x-hidden">
+<!-- Ambient Luminous Vitality Background -->
+<div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+<div class="ambient-orb absolute -top-24 -left-20 w-72 h-72 rounded-full bg-primary-container/15 blur-[90px]"></div>
+<div class="ambient-orb absolute top-1/3 -right-24 w-80 h-80 rounded-full bg-secondary-container/10 blur-[100px]" style="animation-delay: -3s;"></div>
+<div class="ambient-orb absolute -bottom-24 left-1/4 w-72 h-72 rounded-full bg-primary/10 blur-[90px]" style="animation-delay: -6s;"></div>
+</div>
+<!-- Mobile App Shell -->
+<div class="relative z-10 max-w-md mx-auto min-h-screen flex flex-col justify-between pb-8">
+<!-- Top App Bar (Task-Focused: No bottom border, subtle blur & shadow) -->
+<header class="sticky top-0 z-50 w-full bg-surface-dim/70 backdrop-blur-[20px] shadow-sm shadow-primary/10 px-container-padding-mobile py-4 flex items-center justify-between">
+<button aria-label="Go back" class="w-10 h-10 rounded-full bg-surface-container/60 border border-outline-variant/40 flex items-center justify-center text-on-surface hover:bg-surface-container-high active:scale-95 transition-all duration-200 cursor-pointer" id="back-to-planner-btn" type="button">
+<span class="material-symbols-outlined text-[20px]">arrow_back</span>
+</button>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface tracking-tight font-bold" id="form-page-title">Schedule New Task</h1>
+<button class="px-3 py-1.5 rounded-full font-label-md text-label-md text-primary hover:bg-primary/10 active:scale-95 transition-all duration-200 cursor-pointer" id="top-save-btn" type="button">
+        Save
+      </button>
+</header>
+<!-- Main Form Content -->
+<main class="flex-1 px-container-padding-mobile pt-4 space-y-6">
+<!-- Task Details Card -->
+<section class="bg-surface-container/60 backdrop-blur-[20px] border border-outline-variant/40 rounded-lg p-5 space-y-5 shadow-lg shadow-surface-container-lowest/50">
+<!-- Task Title -->
+<div class="space-y-2">
+<label class="block font-label-md text-label-md text-on-surface-variant" for="task-title">Task Title</label>
+<input class="w-full bg-surface-container-lowest/70 border border-outline-variant/50 rounded-full px-5 py-3.5 font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/25 transition-all duration-200" id="task-title" placeholder="e.g., Study Java or Evening Yoga" type="text" value=""/>
+</div>
+<!-- Description / Focus Note -->
+<div class="space-y-2">
+<label class="block font-label-md text-label-md text-on-surface-variant" for="task-note">Description / Focus Note</label>
+<textarea class="w-full bg-surface-container-lowest/70 border border-outline-variant/50 rounded DEFAULT px-5 py-3.5 font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/25 transition-all duration-200 resize-none" id="task-note" placeholder="Focus on Multi-threading and Concurrency models" rows="3"></textarea>
+</div>
+<!-- Category / Priority Selector Pills -->
+<div class="space-y-2.5">
+<span class="block font-label-md text-label-md text-on-surface-variant">Category / Priority</span>
+<div class="flex flex-wrap gap-2.5" id="category-pills">
+<button class="category-pill px-4 py-2 rounded-full font-label-sm text-label-sm bg-primary text-on-primary shadow-md shadow-primary/20 transition-all duration-200 active:scale-95" data-category="High Priority" type="button">
+              High Priority
+            </button>
+<button class="category-pill px-4 py-2 rounded-full font-label-sm text-label-sm bg-surface-container-lowest/70 text-on-surface-variant border border-outline-variant/40 hover:bg-surface-container-high transition-all duration-200 active:scale-95" data-category="Study" type="button">
+              Study
+            </button>
+<button class="category-pill px-4 py-2 rounded-full font-label-sm text-label-sm bg-surface-container-lowest/70 text-on-surface-variant border border-outline-variant/40 hover:bg-surface-container-high transition-all duration-200 active:scale-95" data-category="Health" type="button">
+              Health
+            </button>
+<button class="category-pill px-4 py-2 rounded-full font-label-sm text-label-sm bg-surface-container-lowest/70 text-on-surface-variant border border-outline-variant/40 hover:bg-surface-container-high transition-all duration-200 active:scale-95" data-category="Personal" type="button">
+              Personal
+            </button>
+<button class="category-pill px-4 py-2 rounded-full font-label-sm text-label-sm bg-surface-container-lowest/70 text-on-surface-variant border border-outline-variant/40 hover:bg-surface-container-high transition-all duration-200 active:scale-95" data-category="Routine" type="button">
+              Routine
+            </button>
+</div>
+</div>
+</section>
+<!-- Day & Date Selector -->
+<section class="bg-surface-container/60 backdrop-blur-[20px] border border-outline-variant/40 rounded-lg p-5 space-y-4 shadow-lg shadow-surface-container-lowest/50">
+<!-- Compact Calendar Date Selector Row -->
+<div class="flex items-center justify-between gap-2">
+<button class="flex items-center gap-2.5 text-left group cursor-pointer" id="calendar-header-trigger" type="button">
+<div class="w-9 h-9 rounded-full bg-primary/15 flex items-center justify-center text-primary group-hover:bg-primary/25 transition-colors">
+<span class="material-symbols-outlined text-[20px]">calendar_month</span>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Selected Date (Tap for Full Calendar)</p>
+<p class="font-label-md text-label-md text-on-surface font-semibold" id="selected-date-display">Loading...</p>
+</div>
+</button>
+<button class="px-3.5 py-1.5 rounded-full bg-surface-container-lowest/70 border border-outline-variant/40 font-label-sm text-label-sm text-primary hover:bg-surface-container-high active:scale-95 transition-all duration-200 flex items-center gap-1 cursor-pointer shrink-0" id="open-calendar-btn" type="button">
+<span id="month-year-label">Dec 2026</span>
+<span class="material-symbols-outlined text-[16px]">expand_more</span>
+</button>
+</div>
+<!-- Direct Year/Month/Date Picker Row -->
+<div class="flex items-center justify-between gap-2 pt-1">
+<div class="flex items-center gap-2 flex-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Jump to date:</span>
+<input aria-label="Choose exact date, month, and year" class="flex-1 bg-surface-container-lowest/70 border border-outline-variant/50 rounded-full px-3.5 py-1.5 font-label-sm text-label-sm text-on-surface focus:outline-none focus:border-primary [color-scheme:dark] cursor-pointer" id="exact-date-input" type="date"/>
+</div>
+<button class="px-3 py-1.5 rounded-full bg-primary/15 border border-primary/30 font-label-sm text-label-sm text-primary hover:bg-primary/25 active:scale-95 transition cursor-pointer" id="jump-today-btn" type="button">Today</button>
+</div>
+<!-- Horizontal Scrollable Day Picker (All Days of Selected Month) -->
+<div class="relative flex items-center gap-1.5">
+<button aria-label="Scroll days left" class="w-8 h-8 rounded-full bg-surface-container-lowest/80 border border-outline-variant/40 flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-surface-container-high active:scale-95 transition shrink-0 cursor-pointer" id="days-scroll-left" type="button">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+<div class="flex-1 flex items-center gap-2 overflow-x-auto no-scrollbar scroll-smooth py-1" id="day-picker">
+<!-- Populated dynamically with all days of selected month -->
+</div>
+<button aria-label="Scroll days right" class="w-8 h-8 rounded-full bg-surface-container-lowest/80 border border-outline-variant/40 flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-surface-container-high active:scale-95 transition shrink-0 cursor-pointer" id="days-scroll-right" type="button">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</section>
+<!-- Time Slot Picker (1-12 with AM/PM) & Daily Reminder -->
+<section class="space-y-4">
+<div class="space-y-3">
+<!-- Start Time -->
+<div class="bg-surface-container/60 backdrop-blur-[20px] border border-outline-variant/40 rounded-lg p-4 shadow-lg shadow-surface-container-lowest/50">
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px] text-primary">schedule</span>
+<span class="font-label-md text-label-md font-medium">Start Time</span>
+</div>
+<span class="font-label-sm text-label-sm text-primary" id="start-time-preview">09:00 AM</span>
+</div>
+<div class="flex items-center justify-between gap-2">
+<div class="flex items-center gap-1.5 flex-1">
+<select aria-label="Start hour (1 to 12)" class="bg-surface-container-lowest/80 border border-outline-variant/50 rounded-full px-3.5 py-2 font-headline-md text-headline-md text-on-surface focus:outline-none focus:border-primary cursor-pointer [color-scheme:dark]" id="start-hour"></select>
+<span class="font-headline-md text-headline-md text-on-surface-variant">:</span>
+<select aria-label="Start minute" class="bg-surface-container-lowest/80 border border-outline-variant/50 rounded-full px-3.5 py-2 font-headline-md text-headline-md text-on-surface focus:outline-none focus:border-primary cursor-pointer [color-scheme:dark]" id="start-minute"></select>
+</div>
+<div class="inline-flex rounded-full bg-surface-container-lowest/80 border border-outline-variant/40 p-1 shrink-0" role="group" aria-label="Start time AM or PM">
+<button class="px-3.5 py-1.5 rounded-full font-label-sm text-label-sm font-bold transition-all cursor-pointer bg-primary text-on-primary" data-period-target="start" data-period="AM" type="button">AM</button>
+<button class="px-3.5 py-1.5 rounded-full font-label-sm text-label-sm font-bold transition-all cursor-pointer text-on-surface-variant hover:text-on-surface" data-period-target="start" data-period="PM" type="button">PM</button>
+</div>
+</div>
+</div>
+<!-- End Time -->
+<div class="bg-surface-container/60 backdrop-blur-[20px] border border-outline-variant/40 rounded-lg p-4 shadow-lg shadow-surface-container-lowest/50">
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px] text-secondary">schedule</span>
+<span class="font-label-md text-label-md font-medium">End Time</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary" id="end-time-preview">10:30 AM</span>
+</div>
+<div class="flex items-center justify-between gap-2">
+<div class="flex items-center gap-1.5 flex-1">
+<select aria-label="End hour (1 to 12)" class="bg-surface-container-lowest/80 border border-outline-variant/50 rounded-full px-3.5 py-2 font-headline-md text-headline-md text-on-surface focus:outline-none focus:border-primary cursor-pointer [color-scheme:dark]" id="end-hour"></select>
+<span class="font-headline-md text-headline-md text-on-surface-variant">:</span>
+<select aria-label="End minute" class="bg-surface-container-lowest/80 border border-outline-variant/50 rounded-full px-3.5 py-2 font-headline-md text-headline-md text-on-surface focus:outline-none focus:border-primary cursor-pointer [color-scheme:dark]" id="end-minute"></select>
+</div>
+<div class="inline-flex rounded-full bg-surface-container-lowest/80 border border-outline-variant/40 p-1 shrink-0" role="group" aria-label="End time AM or PM">
+<button class="px-3.5 py-1.5 rounded-full font-label-sm text-label-sm font-bold transition-all cursor-pointer bg-primary text-on-primary" data-period-target="end" data-period="AM" type="button">AM</button>
+<button class="px-3.5 py-1.5 rounded-full font-label-sm text-label-sm font-bold transition-all cursor-pointer text-on-surface-variant hover:text-on-surface" data-period-target="end" data-period="PM" type="button">PM</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Daily Reminder Toggle Row -->
+<div class="bg-surface-container/60 backdrop-blur-[20px] border border-outline-variant/40 rounded-lg px-5 py-4 flex items-center justify-between shadow-lg shadow-surface-container-lowest/50">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary/15 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">notifications_active</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface font-semibold">Daily Reminder</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Notify 15 mins before start</p>
+</div>
+</div>
+<button aria-checked="true" class="relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-primary transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-primary/40" id="reminder-toggle" role="switch" type="button">
+<span class="pointer-events-none inline-block h-6 w-6 translate-x-5 transform rounded-full bg-on-primary shadow-md transition duration-200 ease-in-out" id="reminder-knob"></span>
+</button>
+</div>
+</section>
+</main>
+<!-- Primary Action Button -->
+<footer class="px-container-padding-mobile pt-8 space-y-3">
+<button class="w-full py-4 rounded-full bg-primary text-on-primary font-label-md text-label-md font-bold tracking-wide shadow-lg shadow-primary/25 hover:brightness-105 active:scale-[0.98] transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer" id="add-schedule-btn" type="button">
+<span id="add-schedule-label">ADD TO SCHEDULE</span>
+</button>
+<button class="hidden w-full py-3 rounded-full bg-error-container/30 border border-error/40 text-error font-label-md text-label-md font-semibold hover:bg-error-container/50 active:scale-[0.98] transition-all duration-200 cursor-pointer" id="delete-task-btn" type="button">
+      DELETE TASK
+    </button>
+</footer>
+</div>
+<!-- Toast Feedback -->
+<div class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 opacity-0 pointer-events-none transition-all duration-300 translate-y-2" id="toast">
+<div class="bg-surface-container-high/90 backdrop-blur-[20px] border border-primary/40 text-on-surface px-5 py-3 rounded-full shadow-xl shadow-primary/15 flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary text-[20px]" id="toast-icon">check_circle</span>
+<span class="font-label-md text-label-md" id="toast-text">Task added to schedule</span>
+</div>
+</div>
+<script src="assets/aura-store.js"></script>
+<script src="assets/aura-ui.js"></script>
+<script src="assets/schedule_new_task.js"></script>
+</body></html>

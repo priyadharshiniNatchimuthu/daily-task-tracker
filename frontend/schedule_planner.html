@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Aura - Schedule Planner</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+
+<script src="assets/theme.js"></script>
+<link rel="stylesheet" href="assets/planner.css" />
+
+<link rel="stylesheet" href="assets/accessibility.css" />
+</head>
+<body class="min-h-screen flex flex-col">
+<!-- Background Shader -->
+
+<!-- TopAppBar -->
+<header class="sticky top-0 w-full z-50 flex justify-between items-center px-container-padding-mobile py-4 bg-surface/15 backdrop-blur-[20px] border-b border-white/20 shadow-sm shadow-primary/10">
+<div class="flex items-center gap-3">
+<a class="w-10 h-10 rounded-full overflow-hidden border border-primary/30 block shrink-0" href="settings.html" title="Profile &amp; Settings">
+<img class="w-full h-full object-cover" data-alt="Portrait of Priya" data-aura-avatar="true" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD5HfoBN8RuZj6zlADXGuMyfux53qu35rl_2YJRXJkhrVHqgG6Z3AuHOhlSKRlbdOo6VQ_XGo1JQ0bwRE8qaj0MsVDxYsTLBybAXPcYVeBS__1N7aR4fNj_MjxqSeA9w-Ku1sgGHBFbOz1gcGfQM1clls4P7qFvSBD_XCi9VcVh7Xe_OWfIOUSoNW1xW2aR-NOLLHFvvyy9Imzz8OltcvFcDgAyUF4jq-EtWAJUCxrd9gNdfK9eKuvj"/>
+</a>
+<h1 class="text-headline-lg-mobile font-headline-lg-mobile text-primary">Schedule</h1>
+</div>
+<button aria-label="Notifications" class="w-10 h-10 flex items-center justify-center rounded-full glass-card hover:opacity-80 transition-opacity active:scale-95 duration-200 cursor-pointer" data-aura-notifications="true" type="button">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 0;">notifications</span>
+</button>
+</header>
+<main class="flex-1 relative z-10 px-container-padding-mobile pb-32 max-w-2xl w-full mx-auto">
+<!-- Month / Year Calendar Controls & Horizontal Date Picker -->
+<section class="mt-5 mb-5">
+<div class="flex items-center justify-between gap-2 mb-3">
+<div class="flex items-center gap-2">
+<button class="px-3.5 py-1.5 rounded-full glass-card border border-primary/30 text-label-md font-label-md text-primary hover:bg-primary/15 active:scale-95 transition flex items-center gap-1.5 cursor-pointer" id="planner-calendar-btn" type="button">
+<span class="material-symbols-outlined text-[18px]">calendar_month</span>
+<span id="planner-month-year">December 2026</span>
+<span class="material-symbols-outlined text-[16px]">expand_more</span>
+</button>
+<button class="px-3 py-1.5 rounded-full bg-white/5 border border-white/15 text-label-sm text-on-surface-variant hover:text-primary active:scale-95 transition cursor-pointer" id="planner-today-btn" type="button">Today</button>
+</div>
+<div class="flex items-center gap-1.5">
+<button aria-label="Previous week" class="w-8 h-8 rounded-full glass-card flex items-center justify-center hover:bg-white/15 active:scale-95 transition cursor-pointer" id="planner-prev-week" type="button">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+<button aria-label="Next week" class="w-8 h-8 rounded-full glass-card flex items-center justify-center hover:bg-white/15 active:scale-95 transition cursor-pointer" id="planner-next-week" type="button">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</div>
+<div class="relative flex items-center gap-1.5">
+<button aria-label="Scroll days left" class="w-8 h-8 rounded-full glass-card flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-white/15 active:scale-95 transition shrink-0 cursor-pointer" id="planner-days-left" type="button">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+<div class="flex-1 overflow-x-auto no-scrollbar scroll-smooth">
+<div class="flex gap-2.5 pb-2" id="planner-date-picker">
+<!-- Populated dynamically with all days of the month -->
+</div>
+</div>
+<button aria-label="Scroll days right" class="w-8 h-8 rounded-full glass-card flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-white/15 active:scale-95 transition shrink-0 cursor-pointer" id="planner-days-right" type="button">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</section>
+<!-- Day Summary Bar -->
+<div class="flex items-center justify-between mb-6 px-1">
+<div>
+<p class="text-label-md font-label-md text-on-surface font-semibold" id="planner-day-title">Wednesday, Oct 16</p>
+<p class="text-label-sm font-label-sm text-on-surface-variant" id="planner-day-stats">0 tasks</p>
+</div>
+<a class="px-3.5 py-1.5 rounded-full bg-primary/15 border border-primary/30 text-label-sm font-label-sm text-primary hover:bg-primary/25 transition-colors flex items-center gap-1" id="planner-quick-add" href="schedule_new_task.html">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>New Task</span>
+</a>
+</div>
+<!-- Drag-and-Drop Timeline -->
+<section class="relative flex">
+<!-- Time Markers -->
+<div class="flex flex-col gap-20 pt-4 pr-3 border-r border-white/10 shrink-0" id="planner-time-markers">
+<div class="text-label-sm font-label-sm opacity-50 text-right whitespace-nowrap">08:00 AM</div>
+<div class="text-label-sm font-label-sm opacity-50 text-right whitespace-nowrap">10:00 AM</div>
+<div class="text-label-sm font-label-sm opacity-50 text-right whitespace-nowrap">12:00 PM</div>
+<div class="text-label-sm font-label-sm opacity-50 text-right whitespace-nowrap">02:00 PM</div>
+<div class="text-label-sm font-label-sm opacity-50 text-right whitespace-nowrap">04:00 PM</div>
+<div class="text-label-sm font-label-sm opacity-50 text-right whitespace-nowrap">06:00 PM</div>
+</div>
+<!-- Tasks Canvas -->
+<div class="flex-1 pl-4 space-y-5 relative" id="planner-tasks-list">
+<!-- Populated dynamically -->
+</div>
+</section>
+<!-- Floating Add Task Button -->
+<div class="fixed bottom-28 right-6 z-50 floating-action">
+<button aria-label="Add new task" class="bg-primary text-on-primary-container h-14 w-14 rounded-full shadow-lg flex items-center justify-center active:scale-90 transition-transform shimmer cursor-pointer" id="planner-fab-add" type="button">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 0;">add</span>
+</button>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-2 bg-surface/20 backdrop-blur-[40px] border-t border-white/30 shadow-[0_-4px_20px_rgba(168,85,247,0.15)]">
+<a class="flex flex-col items-center justify-center text-on-surface-variant/70 p-2 hover:bg-white/10 transition-all rounded-xl" href="dashboard.html">
+<span class="material-symbols-outlined mb-1">dashboard</span>
+<span class="text-label-sm font-label-sm">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container/30 text-on-primary-container rounded-xl p-2 backdrop-blur-md scale-[0.98] transition-transform duration-200" href="schedule_planner.html">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">calendar_month</span>
+<span class="text-label-sm font-label-sm">Schedule</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant/70 p-2 hover:bg-white/10 transition-all rounded-xl" href="stats.html">
+<span class="material-symbols-outlined mb-1">insights</span>
+<span class="text-label-sm font-label-sm">Stats</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant/70 p-2 hover:bg-white/10 transition-all rounded-xl" href="settings.html">
+<span class="material-symbols-outlined mb-1">settings</span>
+<span class="text-label-sm font-label-sm">Settings</span>
+</a>
+</nav>
+<script src="assets/aura-store.js"></script>
+<script src="assets/aura-ui.js"></script>
+<script src="assets/schedule_planner.js"></script>
+</body></html>

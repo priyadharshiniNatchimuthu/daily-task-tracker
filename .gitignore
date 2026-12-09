@@ -1,0 +1,15 @@
+# Build output and local database
+backend/target/
+backend/data/
+backend/.maven/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+*.log
+.idea/
+.vscode/
+*.iml
+Thumbs.db
+.DS_Store

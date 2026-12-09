@@ -1,0 +1,18 @@
+.material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .animate-float-slow {
+      animation: floatSlow 4s ease-in-out infinite;
+    }
+    @keyframes shimmerFade {
+      0% { opacity: 0.4; }
+      50% { opacity: 1; }
+      100% { opacity: 0.4; }
+    }
+    .glass-card-glow {
+      box-shadow: 0 12px 40px -10px rgba(183, 109, 255, 0.22), inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
+    }
